@@ -1,4 +1,4 @@
-package com.potionlab.potion_lab
+package com.rahulverma28.colorjar
 
 import io.flutter.embedding.android.FlutterActivity
 
