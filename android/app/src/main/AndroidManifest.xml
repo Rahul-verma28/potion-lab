@@ -25,11 +25,10 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <!-- Google's public TEST App ID for AdMob. Replace with the real
-             App ID before release (spec section 9: test IDs in development). -->
+        <!-- Real AdMob App ID for Potion Lab (Android). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-9206798746776764~3776986995" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
