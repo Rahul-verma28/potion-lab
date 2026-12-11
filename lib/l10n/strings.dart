@@ -13,7 +13,7 @@ class Strings {
   final bool _eastern;
 
   static const _en = <String, String>{
-    'appName': 'Potion Lab',
+    'appName': 'Color Jar',
     'play': 'Play',
     'playLevel': 'Play Level {n}',
     'level': 'Level {n}',
@@ -91,7 +91,7 @@ class Strings {
   };
 
   static const _ar = <String, String>{
-    'appName': 'مختبر الجرعات',
+    'appName': 'الجرة الملونة',
     'play': 'العب',
     'playLevel': 'العب المرحلة {n}',
     'level': 'المرحلة {n}',
