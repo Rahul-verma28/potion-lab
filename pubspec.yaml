@@ -1,5 +1,5 @@
 name: potion_lab
-description: "A new Flutter project."
+description: "Color Jar: a colour-sort puzzle game with 1,000 levels and a Daily Challenge."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -26,6 +26,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
@@ -36,3 +37,11 @@ flutter:
     - family: Cairo
       fonts:
         - asset: assets/fonts/Cairo.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "store_assets/icon-1024.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#2B1B10"
+  adaptive_icon_foreground: "store_assets/icon-1024.png"

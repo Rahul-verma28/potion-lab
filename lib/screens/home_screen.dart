@@ -256,8 +256,8 @@ class _HomeScreenState extends State<HomeScreen>
                           child: _IllustratedTile(
                             art: const ScrollMapArt(size: 44),
                             title: s.t('levelMap'),
-                            subtitle: s.t('level',
-                                args: {'n': game.highestCompleted}),
+                            subtitle:
+                                '${s.number(game.highestCompleted)} / 1000',
                             theme: t,
                             onTap: () => _open(const LevelMapScreen()),
                           ),

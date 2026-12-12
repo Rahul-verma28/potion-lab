@@ -295,6 +295,11 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                         ListTile(
+                          title: const Text('Ad choices'),
+                          leading: const Icon(Icons.ads_click_rounded),
+                          onTap: () => app.ads.showPrivacyOptions(),
+                        ),
+                        ListTile(
                           title: Text(s.t('restorePurchases')),
                           leading: const Icon(Icons.restore_rounded),
                           onTap: () => app.purchases.restore(),

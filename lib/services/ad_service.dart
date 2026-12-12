@@ -30,6 +30,14 @@ abstract class AdService extends ChangeNotifier {
   /// Starts loading ads and watching connectivity. Safe to call more than once.
   Future<void> start();
 
+  /// Shows the consent form where it is required (EU, UK, Switzerland, Gibraltar)
+  /// and starts AdMob only if the user's choices allow ads. Call after the first
+  /// frame, because the form needs an open screen. Never blocks gameplay.
+  Future<void> requestConsent() async {}
+
+  /// Opens the privacy options form, so the player can change their choice.
+  Future<void> showPrivacyOptions() async {}
+
   /// Shows a rewarded ad. Grants the reward only after the full video plays.
   Future<RewardOutcome> showRewarded();
 
@@ -65,11 +73,12 @@ class GoogleAdService extends AdService {
   @override
   bool get rewardedReady => _rewarded != null;
 
+  bool _initialized = false;
+
   @override
   Future<void> start() async {
     if (_started) return;
     _started = true;
-    await MobileAds.instance.initialize();
     final now = await Connectivity().checkConnectivity();
     _setOnline(_isOnline(now));
     // Reconnecting makes ads available again within seconds, without a restart.
@@ -77,6 +86,47 @@ class GoogleAdService extends AdService {
       _setOnline(_isOnline(results));
     });
   }
+
+  @override
+  Future<void> requestConsent() async {
+    final done = Completer<void>();
+    void finish() {
+      if (!done.isCompleted) done.complete();
+    }
+
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      ConsentRequestParameters(),
+      () {
+        // Shows the form only where the law requires it; otherwise it returns at once.
+        ConsentForm.loadAndShowConsentFormIfRequired((FormError? _) async {
+          await _initializeIfAllowed();
+          finish();
+        });
+      },
+      (FormError _) async {
+        // Consent could not be checked. Ads still start in non-personalised mode
+        // when Google says that is allowed.
+        await _initializeIfAllowed();
+        finish();
+      },
+    );
+    return done.future;
+  }
+
+  Future<void> _initializeIfAllowed() async {
+    if (_initialized) return;
+    if (!await ConsentInformation.instance.canRequestAds()) return;
+    _initialized = true;
+    await MobileAds.instance.initialize();
+    if (_online) {
+      _preloadRewarded();
+      _preloadInterstitial();
+    }
+  }
+
+  @override
+  Future<void> showPrivacyOptions() =>
+      ConsentForm.showPrivacyOptionsForm((FormError? _) {});
 
   bool _isOnline(List<ConnectivityResult> r) =>
       r.any((c) => c != ConnectivityResult.none);
@@ -92,7 +142,7 @@ class GoogleAdService extends AdService {
   }
 
   void _preloadRewarded() {
-    if (!_online || _rewarded != null) return;
+    if (!_online || !_initialized || _rewarded != null) return;
     RewardedAd.load(
       adUnitId: AdConfig.rewardedId,
       request: const AdRequest(),
@@ -110,7 +160,7 @@ class GoogleAdService extends AdService {
   }
 
   void _preloadInterstitial() {
-    if (!_online || _interstitial != null) return;
+    if (!_online || !_initialized || _interstitial != null) return;
     InterstitialAd.load(
       adUnitId: AdConfig.interstitialId,
       request: const AdRequest(),

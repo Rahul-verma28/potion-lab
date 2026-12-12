@@ -56,7 +56,7 @@ class _PotionLabAppState extends State<PotionLabApp> with WidgetsBindingObserver
     final settings = AppServices.instance.settings;
     final gameTheme = GameThemeData.byId(settings.selectedTheme);
     return MaterialApp(
-      title: 'Potion Lab',
+      title: 'Color Jar',
       debugShowCheckedModeBanner: false,
       // Null follows the device language. Arabic gets full RTL mirroring.
       locale: Strings.localeFor(settings.language),

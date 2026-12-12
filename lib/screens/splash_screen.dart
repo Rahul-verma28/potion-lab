@@ -25,6 +25,10 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     _timer = Timer(const Duration(seconds: 2), _goHome);
+    // Consent form needs an open screen, so ask after the first frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppServices.instance.ads.requestConsent();
+    });
   }
 
   void _goHome() {
